@@ -124,12 +124,14 @@
       const ret = p.getAttribute("data-price-ret");
       const amount = p.querySelector(".amount");
       const note = p.parentElement.querySelector(".price-note");
+      const noteOne = p.getAttribute("data-note-one");
+      const noteRet = p.getAttribute("data-note-ret");
       if (!pressed) {
         amount.textContent = ret;
-        if (note) note.textContent = "per month";
+        if (note && noteRet) note.textContent = noteRet;
       } else {
         amount.textContent = one;
-        if (note) note.textContent = p.parentElement.querySelector(".price").getAttribute("data-price-one") === "12,000" ? "quarterly" : "one-time project";
+        if (note && noteOne) note.textContent = noteOne;
       }
     });
   });
