@@ -27,8 +27,9 @@
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const parent = navLinks.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(navLinks).paddingLeft) || 0;
     pill.style.width = rect.width + "px";
-    pill.style.transform = `translateX(${rect.left - parent.left - 4}px)`;
+    pill.style.transform = `translateX(${rect.left - parent.left - pad}px)`;
   }
   function setActiveByHash() {
     let active = navAnchors[0];
